@@ -1,0 +1,9 @@
+app_name           = "web-challenge-day26"
+environment        = "dev"
+ami_id             = "<ami-id>"                         # Amazon Linux 2023 — find yours at: https://aws.amazon.com/amazon-linux-2/release-notes/
+vpc_id             = "<vpc-id>"                         # aws ec2 describe-vpcs --query "Vpcs[*].{VpcId:VpcId,IsDefault:IsDefault}"
+public_subnet_ids  = ["<public-subnet-id-az1>", "<public-subnet-id-az2>"]   # minimum two AZs required for ALB
+private_subnet_ids = ["<private-subnet-id-az1>", "<private-subnet-id-az2>"] # use public subnets if no private subnets exist (default VPC)
+min_size           = 1
+max_size           = 4
+desired_capacity   = 2

@@ -1,0 +1,21 @@
+# State files — contain sensitive resource details and secrets
+*.tfstate
+*.tfstate.backup
+
+# tfvars — may contain real VPC IDs, AMI IDs, and other environment values
+*.tfvars
+*.tfvars.json
+
+# Terraform working directory — provider binaries and cached modules
+.terraform/
+.terraform.lock.hcl
+
+# Crash logs
+crash.log
+crash.*.log
+
+# Override files
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
