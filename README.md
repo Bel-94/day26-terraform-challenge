@@ -199,7 +199,7 @@ Provisions the Auto Scaling Group, attaches it to the ALB target group, defines 
 | `environment` | Deployment environment | required |
 | `tags` | Additional resource tags | `{}` |
 
-`health_check_type = "ELB"` is critical — it tells the ASG to use the ALB's health checks rather than basic EC2 status checks. Without it, an instance with a crashed web server would still be considered healthy by the ASG (EC2 is running, just the app is broken), and the ASG would never replace it.
+`health_check_type = "ELB"` is critical, it tells the ASG to use the ALB's health checks rather than basic EC2 status checks. Without it, an instance with a crashed web server would still be considered healthy by the ASG (EC2 is running, just the app is broken), and the ASG would never replace it.
 
 **Outputs:** `asg_name`, `asg_arn`, `scale_out_policy_arn`, `scale_in_policy_arn`
 
@@ -351,7 +351,7 @@ aws autoscaling execute-policy --auto-scaling-group-name web-asg-dev --policy-na
 
 ### How the three modules collaborate
 
-The ASG module is the integration point — it consumes outputs from both other modules:
+The ASG module is the integration point, it consumes outputs from both other modules:
 
 ```hcl
 module "asg" {
@@ -376,7 +376,7 @@ module "asg" {
 
 ### What breaks without `health_check_type = "ELB"`
 
-Without it the ASG uses EC2 health checks only — meaning it checks whether the virtual machine is running, not whether the application inside it is serving traffic. A crashed httpd process would leave the instance in rotation indefinitely, serving errors to users, while the ASG considers it perfectly healthy and never replaces it.
+Without it the ASG uses EC2 health checks only, meaning it checks whether the virtual machine is running, not whether the application inside it is serving traffic. A crashed httpd process would leave the instance in rotation indefinitely, serving errors to users, while the ASG considers it perfectly healthy and never replaces it.
 
 ---
 
@@ -440,10 +440,10 @@ This project demonstrates how three focused Terraform modules can be composed in
 
 If you found this project helpful, follow along for more Terraform, AWS, and cloud infrastructure content:
 
-- 📝 **Medium** — [medium.com/@ntinyaribelinda](https://medium.com/@ntinyaribelinda)
-- 💼 **LinkedIn** — [linkedin.com/in/belinda-ntinyari](https://www.linkedin.com/in/belinda-ntinyari/)
+- **Medium** — [medium.com/@ntinyaribelinda](https://medium.com/@ntinyaribelinda)
+- **LinkedIn** — [linkedin.com/in/belinda-ntinyari](https://www.linkedin.com/in/belinda-ntinyari/)
 
-I publish deep-dives, tutorials, and challenge write-ups regularly. Drop a comment, share the post, or connect — I'd love to hear how your own Terraform journey is going. 🚀
+I publish deep-dives, tutorials, and challenge write-ups regularly. Drop a comment, share the post, or connect. I'd love to hear how your own Terraform journey is going.
 
 ---
 
