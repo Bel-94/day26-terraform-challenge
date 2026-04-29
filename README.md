@@ -267,14 +267,14 @@ cd envs/dev
 terraform init
 ```
 
-![Terraform Init](../../images/terraform-init.png)
+![Terraform Init](images/terraform-init.png)
 
 ```bash
 terraform validate
 terraform plan
 ```
 
-![Terraform Plan](../../images/terraform-plan.png)
+![Terraform Plan](images/terraform-plan.png)
 
 ---
 
@@ -284,7 +284,7 @@ terraform plan
 terraform apply
 ```
 
-![Terraform Apply](../../images/terraform-apply.png)
+![Terraform Apply](images/terraform-apply.png)
 
 After apply completes, retrieve the ALB DNS name:
 
@@ -294,7 +294,7 @@ terraform output alb_dns_name
 
 Open the URL in your browser, you should see the Terraform deployment confirmation page served through the Application Load Balancer:
 
-![Browser Output](../../images/browser-output.png)
+![Browser Output](images/browser-output.png)
 
 ---
 
@@ -308,7 +308,7 @@ Write-Host "HTTP Status: $($r.StatusCode)"
 Write-Host "Content match: $($r.Content -match 'Terraform')"
 ```
 
-![ALB Serves Status 200](../../images/alb-serves-status-200.png)
+![ALB Serves Status 200](images/alb-serves-status-200.png)
 
 Expected: `HTTP Status: 200` and `Content match: True`
 
@@ -320,7 +320,7 @@ Expected: `HTTP Status: 200` and `Content match: True`
 aws elbv2 describe-target-health --target-group-arn <your-target-group-arn> --query "TargetHealthDescriptions[*].{Instance:Target.Id,Port:Target.Port,State:TargetHealth.State}" --output table
 ```
 
-![Healthy Instances — Desired State 2](../../images/healthy-instances-desiredstate=2.png)
+![Healthy Instances — Desired State 2](images/healthy-instances-desiredstate=2.png)
 
 Expected: both instances showing `healthy`
 
@@ -336,14 +336,14 @@ aws autoscaling execute-policy --auto-scaling-group-name web-asg-dev --policy-na
 aws autoscaling describe-auto-scaling-groups --auto-scaling-group-names web-asg-dev --query "AutoScalingGroups[0].{Min:MinSize,Max:MaxSize,Desired:DesiredCapacity}" --output table
 ```
 
-![Set Desired to 2](../../images/set-desired-to-2.png)
+![Set Desired to 2](images/set-desired-to-2.png)
 
 ```powershell
 # Scale back in
 aws autoscaling execute-policy --auto-scaling-group-name web-asg-dev --policy-name web-scale-in-dev --no-honor-cooldown
 ```
 
-![Healthy Instance — Desired State 1](../../images/healthy-instance-desiredstate=1.png)
+![Healthy Instance — Desired State 1](images/healthy-instance-desiredstate=1.png)
 
 ---
 
